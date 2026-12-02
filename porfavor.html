@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>BUFRIENDS!! — UTD Durango</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Fraunces:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --utd-green: #006837;
+      --utd-green-dark: #004D29;
+      --utd-gold: #D4A017;
+      --utd-gold-hover: #B8880F;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: max(1.25rem, env(safe-area-inset-top)) 1rem max(2.25rem, env(safe-area-inset-bottom));
+      background: linear-gradient(135deg, var(--utd-green-dark) 0%, var(--utd-green) 100%);
+      color: #FFFFFF;
+      line-height: 1.55;
+    }
+
+    .card {
+      width: min(760px, 100%);
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 2px solid var(--utd-gold);
+      border-radius: 28px;
+      padding: clamp(1.75rem, 5vw, 2.8rem) clamp(1.1rem, 4vw, 2.2rem);
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    }
+
+    .brand {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.9rem, 6vw, 2.3rem);
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .brand span {
+      color: var(--utd-gold);
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: #FDE68A;
+      font-weight: 600;
+      margin-bottom: 1.3rem;
+    }
+
+    .intro-text {
+      color: rgba(255, 255, 255, 0.92);
+      font-size: clamp(0.98rem, 3.5vw, 1.05rem);
+      line-height: 1.6;
+      margin-bottom: 1.8rem;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      align-items: center;
+    }
+
+    .btn {
+      width: 100%;
+      max-width: 410px;
+      min-height: 50px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: clamp(0.95rem, 3.5vw, 1.03rem);
+      padding: 0.9rem 1.4rem;
+      border-radius: 999px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    @media (hover: hover) {
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+      .btn-gmail:hover {
+        background-color: var(--utd-gold-hover);
+        color: #FFFFFF;
+      }
+      .btn-survey:hover {
+        background-color: rgba(255, 255, 255, 0.24);
+        border-color: var(--utd-gold);
+      }
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-gmail {
+      background-color: var(--utd-gold);
+      color: #1C2520;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .btn-survey {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .email-info {
+      margin-top: 1.3rem;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.8);
+      word-break: break-all;
+    }
+
+    .alt-link {
+      display: inline-block;
+      margin-top: 0.45rem;
+      padding: 0.35rem 0.5rem;
+      font-size: 0.88rem;
+      color: #FDE68A;
+      text-decoration: underline;
+    }
+
+    /* Sección de Encuesta Integrada */
+    .survey-box {
+      display: none;
+      margin-top: 2rem;
+      padding-top: 1.8rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      text-align: left;
+    }
+
+    .survey-box.active {
+      display: block;
+    }
+
+    .disclaimer {
+      background: rgba(0, 0, 0, 0.28);
+      border-left: 4px solid var(--utd-gold);
+      padding: 0.95rem 1.05rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: #FDE68A;
+      margin-bottom: 1.4rem;
+    }
+
+    .survey-section {
+      background: rgba(0, 35, 18, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      padding: clamp(1rem, 3.5vw, 1.4rem);
+      margin-bottom: 1.25rem;
+    }
+
+    .survey-section h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.1rem, 4vw, 1.28rem);
+      color: var(--utd-gold);
+      margin-bottom: 0.9rem;
+    }
+
+    .q-block {
+      padding: 0.95rem 0.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+    }
+
+    .q-block:first-of-type {
+      border-top: none;
+    }
+
+    .q-text {
+      font-weight: 600;
+      font-size: 0.97rem;
+      margin-bottom: 0.65rem;
+      display: block;
+      color: #FFFFFF;
+    }
+
+    .opts {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 350px) {
+      .opts {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (min-width: 580px) {
+      .opts {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .opts label {
+      min-height: 46px;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      padding: 9px 8px;
+      text-align: center;
+      font-size: 0.88rem;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      touch-action: manipulation;
+      user-select: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .opts label:has(input:checked) {
+      background: var(--utd-gold);
+      border-color: var(--utd-gold);
+      font-weight: 700;
+      color: #1C2520;
+    }
+
+    .opts input[type="radio"] {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: #004D29;
+      flex-shrink: 0;
+    }
+
+    .field {
+      margin-bottom: 1rem;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.94rem;
+      margin-bottom: 0.35rem;
+      color: #FDE68A;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 0.75rem 0.95rem;
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      background: rgba(0, 32, 16, 0.72);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 16px;
+    }
+
+    input[type="text"]::placeholder,
+    textarea::placeholder {
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--utd-gold);
+    }
+
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 0.5rem;
+    }
+
+    .action-row .btn {
+      max-width: none;
+      flex: 1 1 200px;
+      border-radius: 14px;
+    }
+
+    .error {
+      color: #FCA5A5;
+      background: rgba(185, 28, 28, 0.35);
+      border: 1px solid #F87171;
+      padding: 0.65rem 0.9rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      display: none;
+      margin-top: 0.85rem;
+    }
+
+    /* Full-screen results modal (1–100 Scale) */
+    #resultBox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: rgba(0, 35, 18, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      padding: max(16px, env(safe-area-inset-top)) 12px max(64px, env(safe-area-inset-bottom));
+    }
+
+    #resultBox.is-open {
+      display: block;
+    }
+
+    .results-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      background: #ffffff;
+      color: #1f2933;
+      border: 2px solid var(--utd-gold);
+      border-radius: 22px;
+      padding: clamp(20px, 5vw, 32px) clamp(16px, 4vw, 26px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      text-align: left;
+    }
+
+    .results-inner h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.45rem, 5vw, 1.9rem);
+      color: var(--utd-green-dark);
+      margin-bottom: 16px;
+    }
+
+    .score-banner {
+      background: #eef7f2;
+      border: 2px solid #99c9b1;
+      border-radius: 16px;
+      padding: clamp(16px, 4vw, 22px);
+      margin: 14px 0 20px;
+      text-align: center;
+    }
+
+    .score-big {
+      font-size: clamp(2.2rem, 7vw, 3.8rem);
+      font-weight: 800;
+      color: var(--utd-green);
+      margin: 0 0 8px;
+      line-height: 1.1;
+    }
+
+    #scoreStatus {
+      font-size: clamp(1.08rem, 4vw, 1.28rem);
+      font-weight: 700;
+      margin: 0;
+      color: #1C2520;
+    }
+
+    .scale-bar-wrap {
+      width: 100%;
+      height: 18px;
+      background: #d9e2ec;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 14px 0 8px;
+    }
+
+    .scale-bar-fill {
+      height: 100%;
+      width: 1%;
+      background: var(--utd-green);
+      transition: width 0.35s ease;
+    }
+
+    .diag-box {
+      background: #f0f7ff;
+      border: 1px solid #bfdbfe;
+      border-left: 6px solid #2563eb;
+      padding: 16px 18px;
+      border-radius: 10px;
+      margin: 16px 0;
+    }
+
+    .diag-title {
+      font-weight: 700;
+      font-size: clamp(1.08rem, 4vw, 1.25rem);
+      color: #1e3a8a;
+      margin: 0 0 8px;
+    }
+
+    #diagText {
+      font-size: clamp(0.98rem, 3.5vw, 1.08rem);
+      margin: 0;
+    }
+
+    #breakdownText {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--utd-green-dark);
+      margin: 14px 0;
+    }
+
+    .quote-box {
+      background: #fdf9ec;
+      border-left: 6px solid var(--utd-gold);
+      padding: 16px 18px;
+      border-radius: 10px;
+      margin: 16px 0;
+      font-style: italic;
+      font-size: clamp(1.02rem, 3.8vw, 1.16rem);
+      color: #292524;
+    }
+
+    .psych-box {
+      background: #fff5f5;
+      border: 1px solid #f5c2c7;
+      border-left: 6px solid #c0392b;
+      padding: 16px 18px;
+      border-radius: 10px;
+      margin: 16px 0;
+      font-size: clamp(0.98rem, 3.6vw, 1.1rem);
+      font-weight: 600;
+      color: #7f1d1d;
+    }
+
+    .results-actions {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .modal-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .modal-btn-gold {
+      background: var(--utd-gold);
+      color: #1C2520;
+    }
+
+    .modal-btn-green {
+      background: var(--utd-green);
+      color: #FFFFFF;
+    }
+
+    .modal-btn-gray {
+      background: #e2e8f0;
+      color: #1f2933;
+    }
+
+    @media (max-width: 600px) {
+      .modal-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1 class="brand">BUFRIENDS<span>!!</span></h1>
+    <div class="subtitle">UTD Durango • Anonymous Support Space</div>
+    <p class="intro-text">
+      You are not alone. Send an anonymous message directly to our Gmail whenever you need to vent or talk, or take our 20-question self check-in below.
+    </p>
+
+    <div class="btn-group">
+      <!-- Botón 1: Mensaje anónimo directo en Gmail -->
+      <a
+        href="https://mail.google.com/mail/?view=cm&fs=1&to=bufriends1@gmail.com&su=Mensaje%20An%C3%B3nimo%20-%20BUFRIENDS!!%20UTD"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-gmail"
+      >
+        ✉️ Send Anonymous Message via Gmail
+      </a>
+
+      <!-- Botón 2: Desplegar encuesta completa (20 preguntas / Escala 1–100) -->
+      <button type="button" class="btn btn-survey" id="toggleSurveyBtn" aria-expanded="false">
+        📋 Self Check-In Survey (20 Questions • 1–100 Scale)
+      </button>
+    </div>
+
+    <div class="email-info">bufriends1@gmail.com</div>
+    <a
+      href="mailto:bufriends1@gmail.com?subject=Mensaje%20An%C3%B3nimo%20-%20BUFRIENDS!!%20UTD"
+      class="alt-link"
+    >
+      Open default Mail app
+    </a>
+
+    <!-- Encuesta completa desplegable -->
+    <section class="survey-box" id="surveyBox" aria-label="Student Wellness Check-In">
+      <div class="disclaimer">
+        <strong>Notice / Aviso:</strong> 20 closed questions about how you have felt in the <strong>last 2 weeks</strong>. Your score goes from <strong>1</strong> (healthy mental state) to <strong>100</strong> (high strain). This questionnaire is <strong>not a medical diagnosis or a personal clinical opinion</strong>—it is only a supportive tool created to help UTD students reflect on how they feel and encourage reaching out for support.
+      </div>
+
+      <form id="quizForm">
+        <div class="survey-section">
+          <h2>Part 1: Mood &amp; Energy (1–10)</h2>
+
+          <div class="q-block" id="block-q1">
+            <span class="q-text">1. Have you felt down, sad, or hopeless?</span>
+            <div class="opts">
+              <label><input type="radio" name="q1" value="0" data-label="Not at all" />Not at all</label>
+              <label><input type="radio" name="q1" value="1" data-label="Several days" />Several days</label>
+              <label><input type="radio" name="q1" value="2" data-label="More than half" />More than half</label>
+              <label><input type="radio" name="q1" value="3" data-label="Nearly every day" />Nearly every day</label>
+            </div>
+          </div>
+
+          <div class="q-block" id="block-q2">
+            <span class="q-text">2. Have you had little interest or pleasure in doing things?</span>
+            <div class="opts">
+              <label><input type="radio" name="q2" value="0" data-label="Not at all" />Not at all</label>
+              <label><input type="radio" name="q2" value="1" data-label="Several days" />Several days</label>
+              <label><input type="radio" name="q2" value="2" data-label="More than half" />More than half</label>
+              <label><input type="radio" name="q2" value="3" data-label="Nearly every day" />Nearly every day</label>
+            </div>
+          </div>
+
+          <div class="q-block" id="block-q3">
+            <span class="q-text">3. Have you felt tired or had low energy?</span>
+            <div class="opts">
+              <label><input type="radio" name="q3" value="0" data-label="Not at all" />Not at all</label>
+              <label><input type="radio" name="q3" value="1" data-label="Several days" />Several days</label>
+              <label><input type="radio" name="q3" value="2" data-label="More than half" />More than half</label>
+              <label><input type="radio" name="q3" value="3" data-label="Nearly every day" />Nearly every day</label>
+            </div>
+          </div>
+
+          <div class="q-block" id="block-q4">
+            <span class="q-text">4. Have you had trouble sleeping or slept too much?</span>
+            <div class="opts">
+              <label><input type="radio" name="q4" value="0" data-label="Not at all" />Not at all</label>
+              <label><input type="radio" name="q4" value="1" data-label="Several days" />Several days</label>
+              <label><input type="radio" name="q4" value="2" data-label="More than half" />More than half</label>
+              <label><input type="radio" name="q4" value="3" data-label="Nearly every day" />Nearly every day</label>
+            </div>
+          </div>
+
+          <div class="q-block" id="block-q5">
+            <span class="q-text">5. Have you felt bad about yourself or like a failure?</span>
+            <div class="opts">
+              <label><input type="radio" name="q5" value="0" data-label="Not at all" />Not at all</label>
+              <label><input type="radio" name="q5" value="1" data-label="Several days" />Several days</label>
+              <label><input type="radio" name="q5" value="2" data-label="More than half" />More than half</label>
+              <label><input type="radio" name="q5" value="3" data-label="Nearly every day" />Nearly every day</label>
+            </div>
+          </div>
+
+          <div class="q-block" id="block-q6">
+            <span class="q-text">6. Have you had trouble focusing on tasks?</span>
+            <div class="opts">
+              <label><input type="radio" name="q6" value="0" data-label="Not at all" />Not at all</label>
+              <label><input type="radio" name="q6" value="1" data-label="Several days" />Several days</label>
+              <label><input type="radio" name="q6" value="2" data-label="More than half" />More than half</label>
+              <label><input type="radio" name="q6" value="3" data-label="Nearly every day" />Nearly every day</label>
+            </div>
+          </div>
+
+          <div class="q-block" id="block-q7">
+            <span class="q-text">7. Have you felt very slow or very restless?</span>
+            <div class="opts">
+              <label><input type="radio" name="q7" value="0" data-label="Not at all" />Not at all</label>
+              <label><input type="radio" name="q7" value="1" data-label="Several days" />Several days</label>
+              <label><input type="radio" name="q7" value="2" data-label="More than half" />More than half</label>
+              <label><input type="radio" name="q7" value="3" data-label="Nearly every day" />Nearly every day</label>
+            </div>
+          </div>
+
+          <div class="q-block" id="block-q8">
+            <span class="q-text">8. Have you felt less hopeful about the future?</span>
+            <div class="opts">
+              <label><input type="radio" name="q8" value="0" data-label="Not at all" />Not at all</label>
+              <label><input type="radio" name="q8" value="1" data-label="Several days" />Several days</label>
+              <label><input type="radio" name="q8" value="2" data-label="More than half" />More than half</label>
+              <label><input type="radio" name="q8" value="3" data-label="Nearly every day" />Nearly every day</label>
+            </div>
+          </div>
+
+          <div class="q-block" id="block-q9">
+            <span class="q-text">9. Have you had a poor appetite or found yourself overeating?</span>
+            <div class="opts">
+              <label><input type="radio" name="q9" value="0" data-label="Not at all" />Not at all</label>
+              <label><input type="radio" name="q9" value="1" data-label="Several days" />Several days</label>
+              <label><input type="radio" name="q9" value="2" data-label="More than half" />More than half</label>
+              <label><input type="radio" name="q9" value="3" data-label="Nearly every day" />Nearly every day</label>
+            </div>
+          </div>
+
+          <div class="q-block" id="block-q10">
+            <span class="q-text">10. Have you felt disconnected or wanted to isolate yourself from friends or family?</span>
+            <div class="opts">
+              <label><input type="radio" name="q10" value="0" data-label="Not at all" />Not at all</label>
+              <label><input type="radio" name="q10" value="1" data-label="Several days" />Several days</label>
+              <label><input type="radio" name="q10" value="2" data-label="More than half" />More than half</label>
+              <label><input type="radio" name="q10" value="3" data-label="Nearly every day" />Nearly every day</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="survey-section">
+          <h2>Part 2: Worry &amp; Nervousness (11–20)</h2>
+
+          <div class="q-block" id="block-q11">
+            <span class="q-text">11. Have you felt nervous, anxious, or on edge?</span>
+            <div class="opts">
+              <label><input type="radio" name="q11" value="0" data-label="Not at all" />Not at all</label>
+              <label><input type="radio" name="q11" value="1" data-label="Several days" />Several days</label>
+              <label><input type="radio" name="q11" value="2" data-label="More than half" />More than half</label>
+              <label><input type="radio" name="q11" value="3" data-label="Nearly every day" />Nearly every day</label>
+            </div>
+          </div>
+
+          <div class="q-block" id="block-q12">
+            <span class="q-text">12. Have you been unable to stop worrying?</span>
+            <div class="opts">
+              <label><input type="radio" name="q12" value="0" data-label="Not at all" />Not at all</label>
+              <label><input type="radio" name="q12" value="1" data-label="Several days" />Several days</label>
+              <label><input type="radio" name="q12" value="2" data-label="More than half" />More than half</label>
+              <label><input type="radio" name="q12" value="3" data-label="Nearly every day" />Nearly every day</label>
+            </div>
+          </div>
+
+          <div class="q-block" id="block-q13">
+            <span class="q-text">13. Have you worried too much about many things?</span>
+            <div class="opts">
+              <label><input type="radio" name="q13" value="0" data-label="Not at all" />Not at all</label>
+              <label><input type="radio" name="q13" value="1" data-label="Several days" />Several days</label>
+              <label><input type="radio" name="q13" value="2" data-label="More than half" />More than half</label>
+              <label><input type="radio" name="q13" value="3" data-label="Nearly every day" />Nearly every day</label>
+            </div>
+          </div>
+
+          <div class="q-block" id="block-q14">
+            <span class="q-text">14. Have you found it hard to relax?</span>
+            <div class="opts">
+              <label><input type="radio" name="q14" value="0" data-label="Not at all" />Not at all</label>
+              <label><input type="radio" name="q14" value="1" data-label="Several days" />Several days</label>
+              <label><input type="radio" name="q14" value="2" data-label="More than half" />More than half</label>
+              <label><input type="radio" name="q14" value="3" data-label="Nearly every day" />Nearly every day</label>
+            </div>
+          </div>
+
+          <div class="q-block" id="block-q15">
+            <span class="q-text">15. Have you felt restless and hard to sit still?</span>
+            <div class="opts">
+              <label><input type="radio" name="q15" value="0" data-label="Not at all" />Not at all</label>
+              <label><input type="radio" name="q15" value="1" data-label="Several days" />Several days</label>
+              <label><input type="radio" name="q15" value="2" data-label="More than half" />More than half</label>
+              <label><input type="radio" name="q15" value="3" data-label="Nearly every day" />Nearly every day</label>
+            </div>
+          </div>
+
+          <div class="q-block" id="block-q16">
+            <span class="q-text">16. Have you felt easily annoyed or upset?</span>
+            <div class="opts">
+              <label><input type="radio" name="q16" value="0" data-label="Not at all" />Not at all</label>
+              <label><input type="radio" name="q16" value="1" data-label="Several days" />Several days</label>
+              <label><input type="radio" name="q16" value="2" data-label="More than half" />More than half</label>
+              <label><input type="radio" name="q16" value="3" data-label="Nearly every day" />Nearly every day</label>
+            </div>
+          </div>
+
+          <div class="q-block" id="block-q17">
+            <span class="q-text">17. Have you felt afraid something bad might happen?</span>
+            <div class="opts">
+              <label><input type="radio" name="q17" value="0" data-label="Not at all" />Not at all</label>
+              <label><input type="radio" name="q17" value="1" data-label="Several days" />Several days</label>
+              <label><input type="radio" name="q17" value="2" data-label="More than half" />More than half</label>
+              <label><input type="radio" name="q17" value="3" data-label="Nearly every day" />Nearly every day</label>
+            </div>
+          </div>
+
+          <div class="q-block" id="block-q18">
+            <span class="q-text">18. Have you noticed physical tension (tight shoulders, headaches, or fast heartbeat) from stress?</span>
+            <div class="opts">
+              <label><input type="radio" name="q18" value="0" data-label="Not at all" />Not at all</label>
+              <label><input type="radio" name="q18" value="1" data-label="Several days" />Several days</label>
+              <label><input type="radio" name="q18" value="2" data-label="More than half" />More than half</label>
+              <label><input type="radio" name="q18" value="3" data-label="Nearly every day" />Nearly every day</label>
+            </div>
+          </div>
+
+          <div class="q-block" id="block-q19">
+            <span class="q-text">19. Have you felt overwhelmed by deadlines, exams, or daily responsibilities?</span>
+            <div class="opts">
+              <label><input type="radio" name="q19" value="0" data-label="Not at all" />Not at all</label>
+              <label><input type="radio" name="q19" value="1" data-label="Several days" />Several days</label>
+              <label><input type="radio" name="q19" value="2" data-label="More than half" />More than half</label>
+              <label><input type="radio" name="q19" value="3" data-label="Nearly every day" />Nearly every day</label>
+            </div>
+          </div>
+
+          <div class="q-block" id="block-q20">
+            <span class="q-text">20. Have you found it hard to quiet your thoughts at night when trying to rest?</span>
+            <div class="opts">
+              <label><input type="radio" name="q20" value="0" data-label="Not at all" />Not at all</label>
+              <label><input type="radio" name="q20" value="1" data-label="Several days" />Several days</label>
+              <label><input type="radio" name="q20" value="2" data-label="More than half" />More than half</label>
+              <label><input type="radio" name="q20" value="3" data-label="Nearly every day" />Nearly every day</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="survey-section">
+          <div class="field">
+            <label for="userName">Your name or nickname (optional — leave blank to stay anonymous)</label>
+            <input type="text" id="userName" placeholder="e.g., Alex" autocomplete="name" />
+          </div>
+          <div class="action-row">
+            <button type="submit" class="btn btn-gmail" id="showResultsBtn">See My Score &amp; Result</button>
+            <button type="button" class="btn btn-survey" id="clearBtn">Clear Answers</button>
+          </div>
+          <p class="error" id="quizError">Please answer all 20 questions.</p>
+        </div>
+      </form>
+
+      <!-- Mensaje directo integrado -->
+      <div class="survey-section" id="dmCard">
+        <h2>Direct Message to bufriends1@gmail.com</h2>
+        <form id="dmForm">
+          <div class="field">
+            <label for="dmFrom">Your name or email (optional)</label>
+            <input type="text" id="dmFrom" placeholder="e.g., Sam (or leave blank)" />
+          </div>
+          <div class="field">
+            <label for="dmSubject">Subject</label>
+            <input type="text" id="dmSubject" value="Mensaje Anónimo - BUFRIENDS!! UTD" />
+          </div>
+          <div class="field">
+            <label for="dmText">Message</label>
+            <textarea id="dmText" placeholder="Write your message here..."></textarea>
+          </div>
+          <div class="action-row">
+            <a id="dmGmailWebLink" class="btn btn-gmail" href="https://mail.google.com/mail/?view=cm&fs=1&to=bufriends1@gmail.com" target="_blank" rel="noopener noreferrer">Send via Gmail Web</a>
+            <button type="submit" class="btn btn-survey">Open Default Mail App</button>
+          </div>
+          <p class="error" id="dmError">Please write a message first.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de Resultados (Escala 1–100) -->
+  <div id="resultBox" role="dialog" aria-modal="true" aria-live="polite">
+    <div class="results-inner">
+      <h2>Your Check-In Result</h2>
+
+      <div class="score-banner">
+        <p class="score-big" id="scoreNumber">Score: 1 / 100</p>
+        <p id="scoreStatus"></p>
+        <div class="scale-bar-wrap" aria-hidden="true">
+          <div class="scale-bar-fill" id="scoreBar"></div>
+        </div>
+        <small style="color: #52606d; font-size: 0.95rem;">1 = Healthy state &nbsp;|&nbsp; 100 = Very high strain</small>
+      </div>
+
+      <div class="diag-box">
+        <p class="diag-title" id="diagHeading">General Result / Orientation</p>
+        <p id="diagText"></p>
+      </div>
+
+      <p id="breakdownText"></p>
+
+      <div class="quote-box" id="motivationalQuote"></div>
+
+      <div id="psychAdvice" class="psych-box" style="display: none;"></div>
+
+      <p id="generalNote" style="font-size: 0.95rem; color: #52606d;"></p>
+
+      <div class="results-actions">
+        <a id="sendResultsGmail" class="modal-btn modal-btn-gold" href="https://mail.google.com/mail/?view=cm&fs=1&to=bufriends1@gmail.com" target="_blank" rel="noopener noreferrer">Send Results via Gmail Web</a>
+        <a id="sendResultsMail" class="modal-btn modal-btn-green" href="mailto:bufriends1@gmail.com">Send Results via Mail App</a>
+        <button type="button" class="modal-btn modal-btn-gray" id="goToMessageBtn">Write a Direct Message</button>
+        <button type="button" class="modal-btn modal-btn-gray" id="closeResultsBtn">Back to Survey</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TARGET = "bufriends1@gmail.com";
+    const TOTAL_QUESTIONS = 20;
+
+    const toggleBtn = document.getElementById("toggleSurveyBtn");
+    const surveyBox = document.getElementById("surveyBox");
+
+    toggleBtn.addEventListener("click", () => {
+      const isOpen = surveyBox.classList.toggle("active");
+      toggleBtn.setAttribute("aria-expanded", String(isOpen));
+      if (isOpen) {
+        surveyBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    });
+
+    function toScale1To100(rawSum, maxRaw) {
+      return Math.round(1 + (rawSum / maxRaw) * 99);
+    }
+
+    function buildOrientation(score100, moodRaw, worryRaw) {
+      let pattern = "balanced mood and worry signs";
+      if (worryRaw - moodRaw >= 5) {
+        pattern = "more worry and nervousness signs than low mood signs";
+      } else if (moodRaw - worryRaw >= 5) {
+        pattern = "more low mood and low energy signs than worry signs";
+      } else if (score100 > 25) {
+        pattern = "a mix of low mood and worry signs";
+      }
+
+      if (score100 <= 25) {
+        return {
+          status: "Healthy mental state (1–25)",
+          diagHeading: "General Result: Healthy Mental State",
+          diagText: "Your answers point to a generally healthy state over the last 2 weeks, with very few signs of low mood or worry. This is an informal self-check, not a clinical diagnosis.",
+          quote: "\"Your mind looks calm and balanced right now. Keep taking care of yourself, and if you notice someone around you who seems sad or worried, a kind word or a listening ear from you can make a big difference.\"",
+          showPsych: false,
+          psychText: "",
+          barColor: "#006837"
+        };
+      }
+      if (score100 <= 50) {
+        return {
+          status: "Mild signs of stress or low mood (26–50)",
+          diagHeading: "General Result: Mild Stress / Low Mood Signs",
+          diagText: "Your answers suggest mild signs over the last 2 weeks, showing " + pattern + ". It is not a medical diagnosis, but it is a good moment to rest and watch how you feel.",
+          quote: "\"Small steps still move you forward. Be patient with yourself today, take a short break, and focus on one simple thing you can control.\"",
+          showPsych: false,
+          psychText: "",
+          barColor: "#3a6ea5"
+        };
+      }
+      if (score100 <= 75) {
+        return {
+          status: "Moderate signs of worry or low mood (51–75)",
+          diagHeading: "General Result: Moderate Anxiety / Low Mood Signs",
+          diagText: "Your answers suggest moderate signs over the last 2 weeks, with " + pattern + ". This is not a formal medical diagnosis, yet these feelings appear often enough to pay close attention.",
+          quote: "\"Feeling heavy does not mean you are weak. You do not have to carry everything alone—reaching out to someone you trust can lighten the load.\"",
+          showPsych: true,
+          psychText: "Your score shows noticeable strain. Consider talking with a psychologist or counselor to get a safe space and practical tools.",
+          barColor: "#d97706"
+        };
+      }
+      return {
+        status: "High signs of distress (76–100)",
+        diagHeading: "General Result: High Signs of Low Mood / Anxiety",
+        diagText: "Your answers suggest high and frequent signs over the last 2 weeks, with " + pattern + ". While this survey cannot give an official diagnosis, your score points to heavy emotional strain.",
+        quote: "\"Even on the hardest days, your story is not over. One small step toward support today can help you feel safer and more understood.\"",
+        showPsych: true,
+        psychText: "Advice: Because your score is high, seeing a psychologist or mental health professional is strongly recommended so you can get proper care and guidance.",
+        barColor: "#c0392b"
+      };
+    }
+
+    function openModal() {
+      const resultBox = document.getElementById("resultBox");
+      resultBox.classList.add("is-open");
+      resultBox.scrollTop = 0;
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      document.getElementById("resultBox").classList.remove("is-open");
+      document.body.style.overflow = "";
+    }
+
+    function calculateAndShowResults() {
+      let moodRaw = 0;
+      let worryRaw = 0;
+      let firstMissing = null;
+      const lines = [];
+
+      for (let i = 1; i <= TOTAL_QUESTIONS; i++) {
+        const block = document.getElementById("block-q" + i);
+        const sel = document.querySelector('input[name="q' + i + '"]:checked');
+        if (!sel) {
+          if (block) block.style.outline = "2px solid #F87171";
+          if (!firstMissing) firstMissing = block;
+        } else {
+          if (block) block.style.outline = "none";
+          const val = Number(sel.value);
+          if (i <= 10) moodRaw += val;
+          else worryRaw += val;
+          lines.push("Q" + i + ": " + sel.dataset.label + " (" + val + ")");
+        }
+      }
+
+      const errEl = document.getElementById("quizError");
+      if (firstMissing) {
+        errEl.style.display = "block";
+        firstMissing.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      errEl.style.display = "none";
+
+      const totalRaw = moodRaw + worryRaw;
+      const score100 = toScale1To100(totalRaw, TOTAL_QUESTIONS * 3);
+      const info = buildOrientation(score100, moodRaw, worryRaw);
+      const who = document.getElementById("userName").value.trim() || "Anonymous";
+
+      document.getElementById("scoreNumber").textContent = "Score: " + score100 + " / 100";
+      document.getElementById("scoreStatus").textContent = info.status;
+
+      const bar = document.getElementById("scoreBar");
+      bar.style.width = score100 + "%";
+      bar.style.background = info.barColor;
+
+      document.getElementById("diagHeading").textContent = info.diagHeading;
+      document.getElementById("diagText").textContent = info.diagText;
+
+      document.getElementById("breakdownText").textContent =
+        "Mood & Energy raw points: " + moodRaw + " / 30  |  Worry & Nervousness raw points: " + worryRaw + " / 30";
+
+      document.getElementById("motivationalQuote").textContent = info.quote;
+
+      const psychBox = document.getElementById("psychAdvice");
+      if (info.showPsych) {
+        psychBox.textContent = info.psychText;
+        psychBox.style.display = "block";
+      } else {
+        psychBox.style.display = "none";
+      }
+
+      document.getElementById("generalNote").textContent =
+        "This score is only a general reflection (1 = healthy, 100 = high strain), not a medical diagnosis.";
+
+      const subject = "BUFRIENDS!! Survey Score (" + score100 + "/100) - " + who;
+      const body = [
+        "Name: " + who,
+        "Score (1-100): " + score100 + " / 100 (" + info.status + ")",
+        info.diagHeading + ": " + info.diagText,
+        "Mood & Energy raw: " + moodRaw + " / 30",
+        "Worry & Nervousness raw: " + worryRaw + " / 30",
+        info.showPsych ? "Recommendation: " + info.psychText : "Status: Healthy / mild range",
+        "",
+        lines.join("\n")
+      ].join("\n");
+
+      document.getElementById("sendResultsMail").href =
+        "mailto:" + TARGET +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+
+      document.getElementById("sendResultsGmail").href =
+        "https://mail.google.com/mail/?view=cm&fs=1&to=" + TARGET +
+        "&su=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+
+      openModal();
+    }
+
+    document.getElementById("quizForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      calculateAndShowResults();
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", function () {
+      document.getElementById("quizForm").reset();
+      document.getElementById("quizError").style.display = "none";
+      for (let i = 1; i <= TOTAL_QUESTIONS; i++) {
+        const block = document.getElementById("block-q" + i);
+        if (block) block.style.outline = "none";
+      }
+    });
+
+    document.getElementById("closeResultsBtn").addEventListener("click", closeModal);
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && document.getElementById("resultBox").classList.contains("is-open")) {
+        closeModal();
+      }
+    });
+
+    document.getElementById("goToMessageBtn").addEventListener("click", function () {
+      closeModal();
+      if (!surveyBox.classList.contains("active")) {
+        surveyBox.classList.add("active");
+        toggleBtn.setAttribute("aria-expanded", "true");
+      }
+      document.getElementById("dmCard").scrollIntoView({ behavior: "smooth" });
+    });
+
+    function getDmPayload() {
+      const fromVal = document.getElementById("dmFrom").value.trim();
+      const subjVal = document.getElementById("dmSubject").value.trim() || "Mensaje Anónimo - BUFRIENDS!! UTD";
+      const textVal = document.getElementById("dmText").value.trim();
+      const fullBody = (fromVal ? "From: " + fromVal + "\n\n" : "") + textVal;
+      return { subjVal, textVal, fullBody };
+    }
+
+    document.getElementById("dmForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const { subjVal, textVal, fullBody } = getDmPayload();
+      const errEl = document.getElementById("dmError");
+
+      if (!textVal) {
+        errEl.style.display = "block";
+        return;
+      }
+      errEl.style.display = "none";
+
+      window.location.href =
+        "mailto:" + TARGET +
+        "?subject=" + encodeURIComponent(subjVal) +
+        "&body=" + encodeURIComponent(fullBody);
+    });
+
+    document.getElementById("dmGmailWebLink").addEventListener("click", function (e) {
+      const { subjVal, textVal, fullBody } = getDmPayload();
+      const errEl = document.getElementById("dmError");
+      if (!textVal) {
+        e.preventDefault();
+        errEl.style.display = "block";
+        return;
+      }
+      errEl.style.display = "none";
+      this.href =
+        "https://mail.google.com/mail/?view=cm&fs=1&to=" + TARGET +
+        "&su=" + encodeURIComponent(subjVal) +
+        "&body=" + encodeURIComponent(fullBody);
+    });
+  </script>
+</body>
+</html>
